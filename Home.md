@@ -1,1 +1,6 @@
 Welcome to the FACT-Finder-PHP-Library wiki!
+
+This wiki acts as a manual for the library. For additional help, see the [source code documentation](https://github.com/FACT-Finder/FACT-Finder-PHP-Library/tree/master/docs) generated via PHPDoc, as well as the [annotated source](http://fact-finder.github.io/FACT-Finder-PHP-Library-Demo/docs/index.html) of the library's demo.
+
+This manual is still work in progress.
+
