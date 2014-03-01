@@ -44,11 +44,11 @@ As the name implies, this is where all the magic happens. It contains three sub-
 
 Additionally, there are a few classes directly in `FACTFinder\Core` which are either very central to the library (e.g. `Configuration` interface and implementations) or pertain to multiple participants, e.g. the `ParametersConverter` which converts parameters between Client and Server URLs.
 
-## The `FACTFinder\Adapter` namespace
+### The `FACTFinder\Adapter` namespace
 
 While you may have to interact with some classes in `Core`, those are just to set up the adapters. They provide the real functionality you are usually looking for. Each adapter provides access to one FACT-Finder feature (currently there is 1:1 corresponds between adapter classes and actions on the FACT-Finder server). Therefore, this namespace contains the main chunk of the library's "public" API (PHP doesn't really provide any means to hide any of the library's classes, but a bunch of classes in `Util` and `Core` are intended only for internal use).
 
-## The `FACTFinder\Custom` namespace
+### The `FACTFinder\Custom` namespace
 
 This namespace is and will always be empty. However, you can overwrite pretty much any class in the library by inheriting from it and putting your subclass in the `Custom` namespace under the same name. The `Loader` will always first try to find a class in there, before falling back to the library's own implementation (see [Loader and name lookup](https://github.com/FACT-Finder/FACT-Finder-PHP-Library/wiki/Loader-and-name-lookup) for more details). Note that this is only really necessary for classes that are not dependency-injected anyway.
 
