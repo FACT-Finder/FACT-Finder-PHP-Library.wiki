@@ -1,4 +1,4 @@
-Getting encodings right is always a pain, so this document serves as an overview of the (potentially) different encodings involved when using the library.
+Getting encodings right is always a pain, so this document serves as an overview of the (potentially) different encodings involved when using the library. If you use UTF-8 everywhere on your page and your server, you may safely ignore this.
 
 #### Side note: URL encoding vs. encoding of a URL
 
