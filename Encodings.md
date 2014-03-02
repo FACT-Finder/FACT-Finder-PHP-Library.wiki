@@ -1,6 +1,6 @@
 Getting encodings right is always a pain, so this document serves as an overview of the (potentially) different encodings involved when using the library.
 
-### Side note: URL encoding vs. encoding of a URL
+#### Side note: URL encoding vs. encoding of a URL
 
 This distinction can lead to quite some confusion. URLs are usually [URL encoded](http://blog.lunatech.com/2009/02/03/what-every-web-developer-must-know-about-url-encoding). In most cases, this means replacing a questionable character with it's code point in the form `%xx`, such that a space (for instance) becomes `%20`.
 
