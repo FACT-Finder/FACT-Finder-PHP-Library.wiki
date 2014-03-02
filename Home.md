@@ -6,3 +6,4 @@ This manual is still work in progress.
 
 - [[Library overview]] - a quick tour around the library
 - [[Loader and name lookup]] - the Loader is the most central class in the library, so you may want to have a look at this.
+- [[Guide for contributors]] - what is says on the tin.
