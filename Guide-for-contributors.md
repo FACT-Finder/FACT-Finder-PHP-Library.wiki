@@ -23,6 +23,9 @@ We follow the [Zend Framework's Coding Standards](http://framework.zend.com/wiki
   second (e.g. `getID()` but `setUrl()`).
 - All but the simplest regular expressions have to be formatted in free-spacing
   mode and thoroughly commented.
+- **Do not** use features from PHP 5.4 or newer! (including traits, short array 
+  syntax, function array dereferencing, `$this` in closures, generators, `finally`
+  and others...)
 
 If you want to contribute, please try to adhere to these conventions.
 
