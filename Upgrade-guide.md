@@ -1,5 +1,7 @@
 This page is intended for users of the old [FACT-Finder-PHP-Framework](https://github.com/FACT-Finder/FACT-Finder-PHP-Framework) (referred to as "the framework" in the following) who wish to upgrade to the new FACT-Finder-PHP-Library (referred to as "the library"). It explains the changes between the framework (as of v2.5.5) and the library (as of v1.0.0) along with information about how those changes may affect your integration. Note that this is not an in-depth manual: it assumes you are familiar with the framework and focuses only on the changes.
 
+In addition to this article, it may be helpful to compare [the demo of the framework](https://github.com/FACT-Finder/FACT-Finder-PHP-Framework/tree/master/demo-json) with [the demo of the library](https://github.com/FACT-Finder/FACT-Finder-PHP-Library-Demo). They are very similar in structure and feature set, which highlights the differences in usage between framework and library.
+
 ### Prerequisites
 
 The minimum PHP version to use the library is **5.3** (the framework only needed 5.1.2). Make sure your server runs at least this version.
@@ -52,3 +54,6 @@ The XML configuration looks mostly the same as before, with a few minor changes 
         - `clientUrl`
 
 Please refer to [[A Note on Encodings]] for more information about how the library deals with different encodings.
+
+### Setting up dependencies
+
