@@ -1,4 +1,4 @@
-This article how the classes in `\FACTFinder\Core\Server` work together to provide the adapters (in `\FACTFinder\Adapter`) with data from the server.
+This article describes how the classes in `\FACTFinder\Core\Server` work together to provide the adapters (in `\FACTFinder\Adapter`) with data from the server.
 
 ## Adapters
 
