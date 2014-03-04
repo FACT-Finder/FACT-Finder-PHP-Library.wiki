@@ -9,3 +9,4 @@ This manual is still work in progress.
 - [[Guide for contributors]] - what is says on the tin.
 - [[A Note on Encodings]] - if you use any encoding other than UTF-8 anywhere, you might want to have a look at this document.
 - [[Upgrade guide]] - if you have been using the [FACT-Finder-PHP-Framework](https://github.com/FACT-Finder/FACT-Finder-PHP-Framework) before and want to upgrade to the library, have a look at all the relevant changes here.
+- [[Adapters, Requests and Data Providers]] - an in-depth explanation of how the classes in `Core\Server` work together to establish a connection to the server.
