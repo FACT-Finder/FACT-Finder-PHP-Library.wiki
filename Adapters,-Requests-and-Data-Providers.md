@@ -46,4 +46,18 @@ The library comes with three data provider implementations:
 - `EasyCurlDataProvider` establishes the connection to the server via cURL (through PHP's `curl_*` functions) using the "easy interface". That means that it sends each request sequentially at the time its response is requested.
 - `MultiCurlDataProvider` also uses cURL, but the "multi interface". That means this data provider can set up multiple connections in parallel, which greatly reduces the bottleneck that server requests cause. In order to utilize this, this data provider makes use of its freedom of when to send out requests: as soon as the first response is requested, *all* requests will be processed in parallel and the responses are stored until they are actually needed. Therefore, to make maximum use of this data provider, you should always configure all adapters (and therefore requests) before requesting the first response.
 
-Other implementations are conceivable such a using [sockets](http://php.net/sockets).
+Other implementations are conceivable as well, such a using [sockets](http://php.net/sockets).
+
+## Connection Data
+
+As described above `Request` objects don't actually store anything - they are just facades. The actual configuration data for each request (or connection) is stored in a `ConnectionData` object. This includes the action, parameters, HTTP header fields, and a generic set of "connection options" which can be interpreted by the data provider as necessary (e.g. as options for PHP's cURL module). There is 1:1 relationship between `Request` and `ConnectionData` objects.
+
+Each `ConnectionData` object will also hold the corresponding server response once it's available. The data provider is responsible for filling those responses upon request, and the `Request` object will then read the response directly from the `ConnectionData`.
+
+## Responses
+
+Last but not least there is the `Response` object which represents all data pertaining to a server response.  This includes the actual response content, the HTTP code, a generic connection error code (e.g. a cURL error) and a generic connection error string. This is the object that can be obtained by an adapter, although most of them will only use the response content.
+
+## The Big Picture
+
+*TODO: Add class diagram of this corner of the library.*
