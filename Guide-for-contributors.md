@@ -2,6 +2,7 @@
 
 We use the following software for development:
 
+- **PHP 5.3**: The library uses namespaces and anonymous functions!
 - [PHPUnit 3.7](http://phpunit.de/) as our testing framework.
 - [phpDocumentor 2](http://www.phpdoc.org/) to generate source code documentation.
 - If you are using Windows, you'll need Windows PowerShell to run the build script.
