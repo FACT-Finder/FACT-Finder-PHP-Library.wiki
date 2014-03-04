@@ -23,7 +23,7 @@ Because, we don't want users to wire up their requests manually, we provide requ
 
 ## Request Factories
 
-For each type of data provider, there is an implementation of `Core\Server\RequestFactoryInterface`. The factory takes care of wiring up the `Request` objects for you. For instance, if you want your requests to be performed via cURL's multi-interface (parallel HTTP requests), all you need to do is:
+For each type of data provider, there is an implementation of `Core\Server\RequestFactoryInterface`. The factory takes care of setting up the right data provider and wiring up the `Request` objects for you. For instance, if you want your requests to be performed via cURL's multi-interface (parallel HTTP requests), all you need to do is:
 
     $requestFactory = FF::getInstance('Core\Server\MultiCurlRequestFactory',
                                       $loggerClass,
@@ -35,3 +35,15 @@ For each type of data provider, there is an implementation of `Core\Server\Reque
 Of course, you need the last line for each adapter you want to create. Note that the request factory's third parameter is `$requestParameters`. This should be a `Util\Parameters` object representing the parameters from the request to the *Client*, so that requests to the *Server* can be pre-populated with these. (You can obtain such a `Parameters` object from `Core\Client\RequestParser`.)
 
 These two classes, `Request` and `RequestFactory`, are the **only** ones you have to deal with to set up an adapter. The remaining classes are implementation details and therefore mostly of interest to contributors.
+
+## Data Providers
+
+Implementations of `AbstractDataProvider` are responsible for the actual logic for turning a request into a response. There will usually be only one data provider per application (maintained by the single request factory in use) and it will handle all requests. *When* data for a request is obtained is at the discretion of the data provider, as long as a call to `loadResponse()` which actually provide the response.
+
+The library comes with three data provider implementations:
+
+- `FileSystemDataProvider` turns the request parameters and target into a file name which it simply tries to load from the file system. This is very useful for unit testing (which is exactly where it is used): you can just save the server responses you want to test to individual files with the correct names in order to test adapters without ever connecting to the server.
+- `EasyCurlDataProvider` establishes the connection to the server via cURL (through PHP's `curl_*` functions) using the "easy interface". That means that it sends each request sequentially at the time its response is requested.
+- `MultiCurlDataProvider` also uses cURL, but the "multi interface". That means this data provider can set up multiple connections in parallel, which greatly reduces the bottleneck that server requests cause. In order to utilize this, this data provider makes use of its freedom of when to send out requests: as soon as the first response is requested, *all* requests will be processed in parallel and the responses are stored until they are actually needed. Therefore, to make maximum use of this data provider, you should always configure all adapters (and therefore requests) before requesting the first response.
+
+Other implementations are conceivable such a using [sockets](http://php.net/sockets).
