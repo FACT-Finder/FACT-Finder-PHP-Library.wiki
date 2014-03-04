@@ -4,9 +4,11 @@ This page is intended for users of the old [FACT-Finder-PHP-Framework](https://g
 
 The minimum PHP version to use the library is **5.3** (the framework only needed 5.1.2). Make sure your server runs at least this version.
 
+The library does not support FACT-Finder versions before 6.9 (the framework supported all versions since 6.5).
+
 ### Namespaces
 
-One of the main milestones of PHP 5.3 is the introduction of namespaces. So we ditched the pseudo-namespace naming conventions of the old framework in favor of actual namespaces. We still follow the [Zend Framework conventions](http://framework.zend.com/wiki/display/ZFDEV2/Coding+Standards#CodingStandards-Namespaces) which means that the directory structure mirrors the name spaces. However, if you only want to use the library (as opposed to contributing to it), this barely affects you as long as you do obtain all your objects from the `Loader`.
+One of the main milestones of PHP 5.3 is the introduction of namespaces. So we ditched the pseudo-namespace naming conventions of the old framework in favor of actual namespaces. We still follow the [Zend Framework conventions](http://framework.zend.com/wiki/display/ZFDEV2/Coding+Standards#CodingStandards-Namespaces) which means that the directory structure mirrors the name spaces. However, if you only want to use the library (as opposed to contributing to it), this barely affects you as long as you obtain all your objects from the `Loader`.
 
 ### Using the Loader
 
@@ -19,3 +21,17 @@ Furthermore, class identifiers passed to the loader now use `UpperCamelCase` (or
     FF::getInstance('Data\TagQuery');
 
 Note that this is just just the fully qualified class name minus the leading `\FACTFinder\`. For more information on the loader, see [[Loader and name lookup]].
+
+### Different FACT-Finder versions
+
+The framework supported all versions of FACT-Finder through different versions of its adapters. This has become a massive burden for maintenance and code clarity. *Each major release of the library will always only support the most recent FACT-Finder version (starting with 6.9)!* If your FACT-Finder server has an older version than the currently supported one, please refer to the `README.md` which contains an overview of the library's major releases and which FACT-Finder version they support. This also means, that you shouldn't follow library updates that change the major version (these are not backward-compatible anyway by [semantic versioning](http://semver.org/)).
+
+### Different FACT-Finder APIs
+
+The framework was designed to support all of FACT-Finder's different APIs (JSON and XML were implemented, Web Service would have been possible, too). Since there is a clear recommendation to use the JSON interface, the library does not provide that choice to the user any longer. There are a few features that don't yet provide a JSON interface or which are easier to deal with using raw data output. The library may use something else than JSON in those cases. 
+
+The point here is that the choice of interface does no longer need to concern the user of the library but is only an implementation detail. In cases like search suggestions, where some users might need raw data and some might need JSONP (depending on their suggest implementation), the library does provide the alternatives as distinct methods of the same adapter.
+
+### The Library's Structure
+
+The above two changes mean that you will no longer see things `Xml65` or `Json68` in the class names/identifiers. There is only one implementation for each feature. We used this opportunity to overhaul the entire library structure into more sensible namespace. See [[Library overview]] to find your way around the new tree.
