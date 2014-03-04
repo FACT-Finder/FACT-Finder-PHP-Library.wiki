@@ -55,5 +55,24 @@ The XML configuration looks mostly the same as before, with a few minor changes 
 
 Please refer to [[A Note on Encodings]] for more information about how the library deals with different encodings.
 
+### Renamed and split-up classes
+
+A few classes have been restructured and renamed, to better follow the [single responsibility principle (SRP)](http://en.wikipedia.org/wiki/Single_responsibility_principle) and get more expressive names:
+
+- What used to be the `Configuration` is now `Core\XmlConfiguration` which is just one particular implementation of `Core\ConfigurationInterface`.
+- What used to be the `EncodingHandler` is now several implementations of the `Core\AbstractEncodingConverter` such as `Core\Utf8EncodingConverter`.
+- What used to be the `ParameterParser` has been separated into:
+    - `Core\Client\RequestParser` which reads query parameters and request targets from the current request. It also takes care of the client URL encoding, so that the resulting strings are properly UTF-8 encoded.
+    - `Core\ParametersConverter` which applies the parameter rules defined in the configuration. This one is no longer used needed outside the library.
+- Adapters no longer have `Adapter` in their names, because it's already in the namespace. E.g. `Adapter\Search` instead of `SearchAdapter`.
+- Everything relating to server communication has undergone a significant change. What used to be only different implementations of a `DataProvider` is now a set of several classes, which aim to follow the SRP and flexibly handle different technologies for talking to the server. See the separate article [[Adapters, Requests and Data Providers]] for an in-depth documentation of the new system.
+
 ### Setting up dependencies
 
+To use the adapters of the framework you had to set up a bunch of dependencies first, including a configuration, an encoding handler, a parameters parser and a data provider. This situation has become slightly worse: due to a better separation of concerns in the library there are now a few objects that need to be created.
+
+To make this tedious setup process a bit more convenient, the library ships with Fabien Potencier's dependency-injection container [Pimple](https://github.com/fabpot/Pimple/tree/1.1). You can get hold of an instance with
+
+    $dic = FF::getInstance('Util\Pimple');
+
+Have a look at [the annotated source code of the demo](http://fact-finder.github.io/FACT-Finder-PHP-Library-Demo/docs/initialization.html) to see how you can set up all the necessary dependencies.
