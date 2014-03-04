@@ -77,3 +77,7 @@ To make this tedious setup process a bit more convenient, the library ships with
     $dic = FF::getInstance('Util\Pimple');
 
 Have a look at [the annotated source code of the demo](http://fact-finder.github.io/FACT-Finder-PHP-Library-Demo/docs/initialization.html) to see how you can set up all the necessary dependencies.
+
+### That's it!
+
+From a usage perspective these are all the changes from framework to library! If you find this guide leaves something to be desired or you still have some trouble doing the upgrade, please [open an issue](https://github.com/FACT-Finder/FACT-Finder-PHP-Library/issues). We'll then look into helping you out and improving the guide where it's unclear.
