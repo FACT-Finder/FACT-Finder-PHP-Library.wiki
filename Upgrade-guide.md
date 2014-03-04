@@ -6,6 +6,8 @@ The minimum PHP version to use the library is **5.3** (the framework only needed
 
 The library does not support FACT-Finder versions before 6.9 (the framework supported all versions since 6.5).
 
+The library no longer has the Zend framework as a dependency. It was only used for the XML configuration where we roll our own now.
+
 ### Namespaces
 
 One of the main milestones of PHP 5.3 is the introduction of namespaces. So we ditched the pseudo-namespace naming conventions of the old framework in favor of actual namespaces. We still follow the [Zend Framework conventions](http://framework.zend.com/wiki/display/ZFDEV2/Coding+Standards#CodingStandards-Namespaces) which means that the directory structure mirrors the name spaces. However, if you only want to use the library (as opposed to contributing to it), this barely affects you as long as you obtain all your objects from the `Loader`.
@@ -35,3 +37,18 @@ The point here is that the choice of interface does no longer need to concern th
 ### The Library's Structure
 
 The above two changes mean that you will no longer see things `Xml65` or `Json68` in the class names/identifiers. There is only one implementation for each feature. We used this opportunity to overhaul the entire library structure into more sensible namespace. See [[Library overview]] to find your way around the new tree.
+
+### Configuration
+
+The XML configuration looks mostly the same as before, with a few minor changes (the list is structured like the XML tree):
+
+- The root tag is called `configuration` instead of `config`.
+    - The section `search` has been renamed to `connection`.
+        - The section `auth` has been renamed to `authentication`.
+        - In the options `scicTimeout` and `scicConnectTimeout`, `scic` has been renamed to `tracking`.
+    - The section `params` has been renamed to `parameters`.
+    - There are only two `encoding` options now:
+        - `pageContent`
+        - `clientUrl`
+
+Please refer to [[A Note on Encodings]] for more information about how the library deals with different encodings.
