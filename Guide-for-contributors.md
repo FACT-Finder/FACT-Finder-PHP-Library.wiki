@@ -48,3 +48,5 @@ Then add a new entry to `CHANGELOG.txt`. This is where you choose the new versio
 Now run the appropriate build script for your system. We recommend that you use git's credential cache or an SSH agent, otherwise you'll have to enter your GitHub credentials a few times during build process. The script will build the documentation, merge everything into `master`, create a new release tag and also keep the `src-only` branch up-to-date. 
 
 Note that the build script does *not* merge `release` back into `development`. If that is necessary (e.g. because you fixes bugs in `release`), you'll have to do it manually at the end.
+
+**Note:** The build-script still needs to be ported to Unix. Currently, only the PowerShell script `build-script.ps1` works. If you want to contribute to the library and are using a Unix system, please port the build script first or create an issue here on GitHub.
