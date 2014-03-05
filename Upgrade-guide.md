@@ -64,7 +64,7 @@ A few classes have been restructured and renamed, to better follow the [single r
 - What used to be the `ParameterParser` has been separated into:
     - `Core\Client\RequestParser` which reads query parameters and request targets from the current request. It also takes care of the client URL encoding, so that the resulting strings are properly UTF-8 encoded.
     - `Core\Client\UrlBuilder` which generates links to the Client for use on the Page.
-    - `Core\ParametersConverter` which applies the parameter rules defined in the configuration. This one is no longer used needed outside the library.
+    - `Core\ParametersConverter` which applies the parameter rules defined in the configuration. This one is no longer needed outside the library.
 - Adapters no longer have `Adapter` in their names, because it's already in the namespace. E.g. `Adapter\Search` instead of `SearchAdapter`.
 - Everything relating to server communication has undergone a significant change. What used to be only different implementations of a `DataProvider` is now a set of several classes, which aim to follow the SRP and flexibly handle different technologies for talking to the server. See the separate article [[Adapters, Requests and Data Providers]] for an in-depth documentation of the new system.
 
