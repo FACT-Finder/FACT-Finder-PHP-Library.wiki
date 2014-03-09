@@ -9,5 +9,6 @@ This manual is still work in progress.
 - [[Loader and name lookup]] - the Loader is the most central class in the library, so you may want to have a look at this.
 - [[A Note on Encodings]] - if you use any encoding other than UTF-8 anywhere, you might want to have a look at this document.
 - [[Adapters, Requests and Data Providers]] - an in-depth explanation of how the classes in `Core\Server` work together to establish a connection to the server.
+- [[Customizations]] - explains how you can customize the library in general; we'll also add notes on a few common customtizations to this page.
 
 There is also a [[Guide for contributors]].
