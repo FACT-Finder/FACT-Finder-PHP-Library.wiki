@@ -53,4 +53,4 @@ Now run the appropriate build script for your system. We recommend that you use 
 
 Note that the build script does *not* merge `release` back into `development`. If that is necessary (e.g. because you fixes bugs in `release`), you'll have to do it manually at the end.
 
-**Note:** The build-script still needs to be ported to Unix. Currently, only the PowerShell script `build-script.ps1` works. If you want to contribute to the library and are using a Unix system, please port the build script first or create an issue here on GitHub.
+**Note:** The build-script still needs to be ported to Unix. Currently, only the PowerShell script `build-script.ps1` works. If you want to contribute to the library and are using a Unix system, please port the build script first or [create an issue here on GitHub](https://github.com/FACT-Finder/FACT-Finder-PHP-Library/issues).
