@@ -84,6 +84,7 @@ Now that we've covered all the changes, here is a summary of things to look out 
 
   - Make sure you are using PHP 5.3 (or newer) and FACT-Finder 6.9 (or newer).
   - Choose the most recent library release for your FACT-Finder version. The [`README.d`](https://github.com/FACT-Finder/FACT-Finder-PHP-Library) contains an overview of library releases.
+  - If you are using the XML configuration provided by the library (as opposed to rolling your own), update the elements that have changed (see section on configuration above).
   - After including the `Loader.php`, add the following declaration:
 
         use \FACTFinder\Loader as FF;
@@ -95,6 +96,7 @@ Now that we've covered all the changes, here is a summary of things to look out 
 
   - Adjust your dependency setup. You can use the [demo's initialization script](http://fact-finder.github.io/FACT-Finder-PHP-Library-Demo/docs/initialization.html) as a starting point. You may even be able to copy it verbatim.
   - Go through any other `FF::getInstance()` calls and update all the class identifiers. In particular, change things like `xml69/searchAdapter` to `Adapter\Search` and so on. For other classes, look at source tree or [this library overview](https://github.com/FACT-Finder/FACT-Finder-PHP-Library/wiki/Library-overview) to find out where they went. Some constructor signatures changed as well, so it's worth taking extra care with this step.
+  - Lastly, if your integration contains any customizations, then you'll have to make these work with the new library, of course. This may be as simple as putting the classes in the new `FACTFinder\Custom` directory and namespace and changing the name of the base class, or it may require deeper changes - especially if you customized, for instance, the `DataProvider`. Don't hesitate to contact support if you need any help.
 
 ### That's it!
 
