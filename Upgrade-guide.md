@@ -1,4 +1,4 @@
-This page is intended for users of the old [FACT-Finder-PHP-Framework](https://github.com/FACT-Finder/FACT-Finder-PHP-Framework) (referred to as "the framework" in the following) who wish to upgrade to the new FACT-Finder-PHP-Library (referred to as "the library"). It explains the changes between the framework (as of v2.5.5) and the library (as of v1.0.0) along with information about how those changes may affect your integration. Note that this is not an in-depth manual: it assumes you are familiar with the framework and focuses only on the changes.
+This page is intended for users of the old [FACT-Finder-PHP-Framework](https://github.com/FACT-Finder/FACT-Finder-PHP-Framework) (referred to as "the framework" in the following) who wish to upgrade to the new FACT-Finder-PHP-Library (referred to as "the library"). It explains the changes between the framework (as of v2.5.5) and the library (as of v1.0.0) along with information about how those changes may affect your integration. Note that this is not an in-depth manual: it assumes you are familiar with the framework and focuses only on the changes. At the end of the page there is a checklist you can go through when upgrading your integration.
 
 In addition to this article, it may be helpful to compare [the demo of the framework](https://github.com/FACT-Finder/FACT-Finder-PHP-Framework/tree/master/demo-json) with [the demo of the library](https://github.com/FACT-Finder/FACT-Finder-PHP-Library-Demo). They are very similar in structure and feature set, which highlights the differences in usage between framework and library.
 
@@ -77,6 +77,24 @@ To make this tedious setup process a bit more convenient, the library ships with
     $dic = FF::getInstance('Util\Pimple');
 
 Have a look at [the annotated source code of the demo](http://fact-finder.github.io/FACT-Finder-PHP-Library-Demo/docs/initialization.html) to see how you can set up all the necessary dependencies.
+
+## Upgrade checklist
+
+Now that we've covered all the changes, here is a summary of things to look out for when upgrading your integration:
+
+  - Make sure you are using PHP 5.3 (or newer) and FACT-Finder 6.9 (or newer).
+  - Choose the most recent library release for your FACT-Finder version. The [`README.d`](https://github.com/FACT-Finder/FACT-Finder-PHP-Library) contains an overview of library releases.
+  - After including the `Loader.php`, add the following declaration:
+
+        use \FACTFinder\Loader as FF;
+
+    You may need to do this in each file that uses the loader.
+  - Create a *Pimple* instance
+
+         $dic = FF::getInstance('Util\Pimple');
+
+  - Adjust your dependency setup. You can use the [demo's initialization script](http://fact-finder.github.io/FACT-Finder-PHP-Library-Demo/docs/initialization.html) as a starting point. You may even be able to copy it verbatim.
+  - Go through any other `FF::getInstance()` calls and update all the class identifiers. In particular, change things like `xml69/searchAdapter` to `Adapter\Search` and so on. For other classes, look at source tree or [this library overview](https://github.com/FACT-Finder/FACT-Finder-PHP-Library/wiki/Library-overview) to find out where they went. Some constructor signatures changed as well, so it's worth taking extra care with this step.
 
 ### That's it!
 
